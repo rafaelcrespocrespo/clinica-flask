@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Clínica</title>
+    <link rel="stylesheet"
+     href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+</head>
+
+<body>
+<nav class="navbar navbar-default">
+    <div class="container">
+        <a class="navbar-brand" href="/">Clínica</a>
+
+        <ul class="nav navbar-nav">
+            <li><a href="/">Pacientes</a></li>
+            <li><a href="/medicos">Médicos</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="container" style="margin-top: 20px;">
+    {% with msgs = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in msgs %}
+        <div class="alert alert-{{cat}}">{{msg}}</div>
+    {% endfor %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</div>
+</body>
+</html>

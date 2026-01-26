@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Detalle del Paciente</h2>
+
+<ul>
+    <li>ID: {{ paciente.id }}</li>
+    <li>Historia Clínica: {{ paciente.historia_clinica }}</li>
+    <li>Nombre: {{ paciente.nombre }}</li>
+    <li>Edad: {{ paciente.edad }}</li>
+    <li>Dirección: {{ paciente.direccion }}</li>
+    <li>Teléfono: {{ paciente.telefono }}</li>
+    <li>Médico asignado: {{ paciente.medico.nombre if paciente.medico else "Sin médico" }}</li>
+</ul>
+
+<a href="{{ url_for('pacientes_list') }}" class="btn btn-primary">Volver al listado</a>
+{% endblock %}

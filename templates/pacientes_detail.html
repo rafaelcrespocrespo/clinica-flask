@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Detalles del Paciente</h2>
+
+<table class="table table-bordered">
+<tr><th>ID</th><td>{{ paciente.id }}</td></tr>
+<tr><th>Historia Clínica</th><td>{{ paciente.historia_clinica }}</td></tr>
+<tr><th>Nombre</th><td>{{ paciente.nombre }}</td></tr>
+<tr><th>Edad</th><td>{{ paciente.edad }}</td></tr>
+<tr><th>Teléfono</th><td>{{ paciente.telefono }}</td></tr>
+<tr><th>Médico</th>
+    <td>{{ paciente.medico.nombre if paciente.medico else "-" }}</td></tr>
+</table>
+
+<a href="/pacientes/edit/{{paciente.id}}" class="btn btn-warning">
+    <span class="glyphicon glyphicon-pencil"></span> Editar
+</a>
+
+<a href="/pacientes/delete/{{paciente.id}}"
+   onclick="return confirm('¿Eliminar paciente?');"
+   class="btn btn-danger">
+    <span class="glyphicon glyphicon-trash"></span> Eliminar
+</a>
+
+{% endblock %}

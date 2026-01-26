@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Detalles del Médico</h2>
+
+<table class="table table-bordered">
+<tr><th>ID</th><td>{{ medico.id }}</td></tr>
+<tr><th>DNI</th><td>{{ medico.dni }}</td></tr>
+<tr><th>Nombre</th><td>{{ medico.nombre }}</td></tr>
+<tr><th>Especialidad</th><td>{{ medico.especialidad }}</td></tr>
+<tr><th>Teléfono</th><td>{{ medico.telefono }}</td></tr>
+<tr><th>Email</th><td>{{ medico.email }}</td></tr>
+</table>
+
+<h3>Pacientes asignados</h3>
+
+{% if medico.pacientes %}
+<ul>
+    {% for p in medico.pacientes %}
+    <li>{{ p.nombre }} ({{ p.historia_clinica }})</li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>No tiene pacientes.</p>
+{% endif %}
+
+<a href="/medicos/edit/{{medico.id}}" class="btn btn-warning">
+    <span class="glyphicon glyphicon-pencil"></span> Editar
+</a>
+
+{% if medico.pacientes|length == 0 %}
+<a href="/medicos/delete/{{medico.id}}"
+   class="btn btn-danger"
+   onclick="return confirm('¿Eliminar médico?');">
+    <span class="glyphicon glyphicon-trash"></span> Eliminar
+</a>
+{% endif %}
+
+{% endblock %}

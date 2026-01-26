@@ -1,0 +1,51 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>{{ paciente and "Editar Paciente" or "Nuevo Paciente" }}</h2>
+
+<form method="POST">
+    <div class="form-group">
+        <label>Historia Clínica</label>
+        <input class="form-control" name="historia_clinica"
+               value="{{ paciente.historia_clinica if paciente else '' }}" required>
+    </div>
+
+    <div class="form-group">
+        <label>Nombre</label>
+        <input class="form-control" name="nombre"
+               value="{{ paciente.nombre if paciente else '' }}" required>
+    </div>
+
+    <div class="form-group">
+        <label>Edad</label>
+        <input type="number" class="form-control" name="edad"
+               value="{{ paciente.edad if paciente else '' }}">
+    </div>
+
+    <div class="form-group">
+        <label>Teléfono</label>
+        <input class="form-control" name="telefono"
+               value="{{ paciente.telefono if paciente else '' }}">
+    </div>
+
+    <div class="form-group">
+        <label>Médico asignado</label>
+        <select name="medico_id" class="form-control">
+            <option value="">-- Sin médico --</option>
+            {% for m in medicos %}
+            <option value="{{m.id}}"
+                {% if paciente and paciente.medico_id == m.id %}selected{% endif %}>
+                {{m.nombre}}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+<div class="form-group">
+    <label>Estado de Salud (1-5)</label>
+    <input type="number" class="form-control" name="estado_salud"
+           min="1" max="5"
+           value="{{ paciente.estado_salud if paciente else '' }}">
+</div>
+
+    <button class="btn btn-success" type="submit">Guardar</button>
+</form>
+{% endblock %}

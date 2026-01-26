@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  clinica:
+    image: clinica-flask
+    ports:
+      - "5000:5000"
+    volumes:
+      - sqlite-data:/sqlite3-db
+
+volumes:
+  sqlite-data:
