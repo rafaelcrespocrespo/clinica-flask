@@ -41,3 +41,20 @@ jobs:
             -p 5000:5000 \
             -v sqlite-data:/sqlite3-db \
             rafaelcrespocrespo/clinica-flask:latest
+
+            - name: Test Docker secrets
+  run: |
+    if [ -z "${{ secrets.DOCKER_USERNAME }}" ]; then
+      echo "DOCKER_USERNAME no está definido"
+      exit 1
+    else
+      echo "DOCKER_USERNAME está definido ✅"
+    fi
+
+    if [ -z "${{ secrets.DOCKER_TOKEN }}" ]; then
+      echo "DOCKER_TOKEN no está definido"
+      exit 1
+    else
+      echo "DOCKER_TOKEN está definido ✅"
+    fi
+
